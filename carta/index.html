@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter</title>
+
+<style>
+
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Georgia, serif;
+  background:linear-gradient(#87ceeb,#e0f6ff);
+}
+
+/* INTRO */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(#87ceeb,#e0f6ff);
+  z-index:1000;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  cursor:pointer;
+  border:none;
+  border-radius:6px;
+}
+
+/* ESCENA */
+.scene{
+  position:relative;
+  width:100%;
+  height:100vh;
+}
+
+/* AVION */
+.plane{
+  position:absolute;
+  width:200px;
+  top:20%;
+  left:-250px;
+  z-index:10;
+  transform: scaleX(-1);   /* 👈 esto lo da vuelta */
+}
+
+/* SOBRE */
+.envelope{
+  position:absolute;
+  width:120px;
+  top:25%;
+  left:50%;
+  opacity:0;
+  z-index:5;
+}
+
+/* BOTON */
+.open-container{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  bottom:30%;
+  display:none;
+  z-index:50;
+}
+
+/* CARTA FINAL */
+.letter{
+  position:absolute;
+  width:90%;
+  max-width:600px;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#f5e6c8;
+  padding:40px;
+  border-radius:8px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  opacity:0;
+  transition:opacity 1.5s ease;
+  max-height:80vh;
+  overflow:auto;
+  line-height:1.6;
+}
+
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>What is that in the sky?</h1>
+  <button id="startBtn">Look</button>
+</div>
+
+<div class="scene">
+
+  <img src="plane.svg" class="plane" id="plane">
+  <img src="envelope.png" class="envelope" id="envelope">
+
+  <div class="open-container" id="openContainer">
+    <button id="openBtn">Open letter</button>
+  </div>
+
+  <div class="letter" id="letter">
+
+<p><strong>Hola amorcito mío:</strong></p>
+
+<p>
+I know you were expecting this letter since your birth month started. 
+Lately I felt so down and tired and did not know how to love you properly. 
+Sometimes I felt confused about everything, but the only thing I am sure of is that I really want you. 
+I’m super excited, afraid, and feeling I don’t even know what else, about you being here in 22 days from the moment I wrote this letter.
+</p>
+
+<p>
+I want to tell you that you are a super special person for me. You are smart, pretty, and sometimes you have bad humor — but don’t worry, I’m the funny one here. 
+I want to see how our lives are going to change now that you are going to be here. 
+I want to see what we can build together and start lots of projects.
+</p>
+
+<p>
+I’m not afraid to fail with you. I’m worried about working with you — because you are kind of a bossy girl — but I knew that from the ship when you told me, 
+“Are we working or are we working?”
+I know you want to be an alpha and I let you… but really inside of you, you are a baby trying to show everyone that you are a strong independent woman. 
+And I really respect that.
+</p>
+
+<p>
+When we start working together, I’m not afraid of anything. 
+When we enter work mode, we are going to build big things. 
+Of course we are going to fight, because we both don’t yet know how to work together without affecting the relationship. 
+But we will learn how to separate work from being a couple.
+</p>
+
+<p>
+I’m excited to marry you. 
+To call you my wife — mi esposa — in front of everyone. 
+To introduce you: “Here is my wife.” 
+“There she comes, my wife.” 
+“Miss Tabaligcos de Ladstatter.”
+</p>
+
+<p>
+Remember that you don’t need to take my last name. 
+And if you do, we can even change your legal last name to Gregorio… just saying.
+</p>
+
+<p>
+Lately I’ve been feeling bad because I can’t generate income, and a woman like you deserves more. 
+I don’t want you to feel bad for me, that’s why I don’t share too much sometimes. 
+Sorry for not listening to you properly — I need to work on that. 
+And I hope you can listen to me and be patient with me too. I know it’s not your strongest point, but you are going to learn.
+</p>
+
+<p>
+It’s going to be hard for you here. 
+You don’t speak the language, and you don’t have anyone to help you. 
+But I’m going to help you in everything I can. 
+You count on my family, and we are going to find a community for you.
+</p>
+
+<p>
+Buenos Aires is off the table right now, but I keep my word — maybe one day we can. 
+But in that situation, you are going to lose your phone ;3
+</p>
+
+<p>
+I hope and dream that this is your last birth month away from me. 
+Next year we’ll make it more special — travels, money, discovering new places, trying new food. 
+Next year you turn 35 — that’s a good number to do big things. 
+This year is just preparation.
+</p>
+
+<p>
+Sorry for being late with this letter. 
+I know I don’t always listen, and I should. 
+Happy wife, happy life.
+So I figured out how to deliver this… a website, jajaja.
+</p>
+
+<p>
+With nothing more to add, I’m really happy for you. 
+Happy for meeting you. 
+I hope you enjoy your birth month like this, and I’m dreaming of seeing you soon.
+</p>
+
+<p>
+<strong>Con amor,<br>
+Tu prometido,<br>
+Erik Ladstatter,<br>
+¡¡¡¡futuramente casado con vos!!!!</strong>
+</p>
+  </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+  const startBtn=document.getElementById("startBtn");
+  const intro=document.querySelector(".intro");
+  const plane=document.getElementById("plane");
+  const envelope=document.getElementById("envelope");
+  const openContainer=document.getElementById("openContainer");
+  const openBtn=document.getElementById("openBtn");
+  const letter=document.getElementById("letter");
+
+  // SONIDOS
+  const windSound=new Audio("wind.mp3");
+  const planeSound=new Audio("plane.mp3");
+  const dropSound=new Audio("drop.mp3");
+  const openSound=new Audio("open.mp3");
+
+  windSound.loop=true;
+
+  function stopAll(){
+    [windSound,planeSound,dropSound,openSound].forEach(sound=>{
+      sound.pause();
+      sound.currentTime=0;
+    });
+  }
+
+  startBtn.addEventListener("click",function(){
+
+    intro.style.display="none";
+
+    stopAll();
+
+    windSound.play();
+    planeSound.play();
+
+    // AVION CRUZA MÁS LENTO
+    plane.style.transition="left 6s linear";
+    plane.style.left="110%";
+
+    // SOLTAR SOBRE (a mitad de recorrido)
+    setTimeout(function(){
+
+      planeSound.pause(); // el avión ya pasó
+      planeSound.currentTime=0;
+
+      dropSound.play();
+
+      envelope.style.opacity="1";
+      envelope.style.left="60%";
+      envelope.style.transition="top 3s ease-in";
+      envelope.style.top="85%";
+
+    },3000); // mitad de 6s
+
+    // CUANDO TOCA EL SUELO
+    setTimeout(function(){
+
+      envelope.style.opacity="0"; 
+      openContainer.style.display="block";
+
+    },6000);
+
+  });
+
+  openBtn.addEventListener("click",function(){
+
+    windSound.pause();
+    windSound.currentTime=0;
+
+    openSound.play();
+
+    openContainer.style.display="none";
+    letter.style.opacity="1";
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
